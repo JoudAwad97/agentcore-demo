@@ -1,0 +1,47 @@
+[
+  {
+    "name": "lookupOrder",
+    "description": "Look up order details by order ID. Returns order status, items, total, and shipping information.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order ID to look up (e.g. ORD-12345, ORD-67890, ORD-11111)"
+        }
+      },
+      "required": ["order_id"]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": { "type": "string" },
+        "customer_name": { "type": "string" },
+        "status": {
+          "type": "string",
+          "description": "One of: processing, shipped, delivered"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "qty": { "type": "integer" },
+              "price": { "type": "number" }
+            }
+          }
+        },
+        "total": { "type": "number" },
+        "shipping": {
+          "type": "object",
+          "properties": {
+            "carrier": { "type": "string" },
+            "tracking": { "type": "string" },
+            "estimated_delivery": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+]
